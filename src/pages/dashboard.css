@@ -1,0 +1,193 @@
+.dashboard-container {
+  padding: 0 0 20px 0;
+  background: #ffffff;
+}
+
+/* Header */
+.dashboard-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  gap: 12px;
+}
+
+.header-left h2 {
+  font-weight: bold;
+  font-size: 28px;
+  margin: 0;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.patient-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.patient-img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.patient-name { margin: 0; font-weight: 600; }
+.patient-id   { font-size: 12px; color: #555; }
+
+.icons { display: flex; align-items: center; gap: 12px; }
+.bell  { font-size: 20px; cursor: pointer; }
+
+.logout-btn {
+  padding: 6px 16px;
+  background: #1f4e79;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Section Title */
+.section-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 14px;
+  color: #1f4e79;
+}
+
+/* Vital Signs */
+.vital-section { margin-bottom: 28px; }
+
+.vital-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.vital-card {
+  background: #f0f6ff;
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.vital-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.vital-top .icon { font-size: 20px; }
+.vital-top p     { margin: 0; font-size: 13px; color: #555; }
+.vital-card h4   { margin: 0; font-size: 18px; font-weight: 700; color: #1f4e79; }
+
+/* Upcoming */
+.upcoming-section { margin-bottom: 28px; }
+
+.upcoming-card {
+  background: #f0f6ff;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.appointment-time { margin: 0; color: #555; font-size: 14px; }
+.doctor-name      { margin: 6px 0 0; font-size: 18px; font-weight: 700; color: #1f4e79; }
+
+.primary-btn {
+  padding: 10px 20px;
+  background: #1f4e79;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  transition: 0.2s;
+  white-space: nowrap;
+}
+.primary-btn:hover { background: #163d62; }
+
+/* Recent Visits */
+.recent-section { margin-bottom: 28px; }
+
+.recent-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  overflow: hidden;
+  overflow-x: auto;   /* scroll أفقي في الموبايل */
+}
+
+.visit-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 380px;   /* يمنع الضغط الشديد */
+}
+
+.visit-table th {
+  background: #1f4e79;
+  color: white;
+  padding: 12px 16px;
+  text-align: start;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.visit-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #e5e7eb;
+  font-size: 14px;
+}
+
+.visit-table tbody tr:hover       { background: #f9fafb; }
+.visit-table tbody tr:last-child td { border-bottom: none; }
+
+/* ===== Tablet (≤1024px) ===== */
+@media (max-width: 1024px) {
+  .vital-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ===== Tablet small (≤768px) ===== */
+@media (max-width: 768px) {
+  .dashboard-container { padding: 0 0 20px 0; }
+  .header-left h2      { font-size: 22px; }
+  .vital-grid          { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .upcoming-card       { flex-direction: column; align-items: flex-start; }
+  .visit-table th,
+  .visit-table td      { padding: 10px; font-size: 13px; }
+  .section-title       { font-size: 16px; }
+}
+
+/* ===== Mobile (≤480px) ===== */
+@media (max-width: 480px) {
+  .vital-grid           { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .vital-card           { padding: 12px 8px; }
+  .vital-card h4        { font-size: 16px; }
+  .vital-top .icon      { font-size: 17px; }
+  .vital-top p          { font-size: 11px; }
+  .header-left h2       { font-size: 18px; }
+  .header-right         { flex-direction: row; flex-wrap: wrap; gap: 10px; }
+  .doctor-name          { font-size: 16px; }
+  .appointment-time     { font-size: 13px; }
+  .primary-btn          { width: 100%; text-align: center; }
+}

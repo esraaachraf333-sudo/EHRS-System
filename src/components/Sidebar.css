@@ -1,0 +1,97 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap');
+
+.sidebar {
+  width: 240px;
+  min-height: 100vh;
+  background: #1f4e79;
+  color: white;
+  padding: 20px 15px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 0 10px 10px 0;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  z-index: 1100;
+  flex-shrink: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.sidebar::-webkit-scrollbar { display: none; }
+
+[dir="rtl"] .sidebar { border-radius: 10px 0 0 10px; }
+
+/* Top */
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.logo { display: flex; align-items: center; gap: 10px; }
+
+.logo-icon {
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, #4fc3f7, #0288d1);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: white;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.25);
+  flex-shrink: 0;
+}
+
+.logo h3 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: 1px; }
+
+.toggle-btn  { cursor: pointer; font-size: 18px; }
+.mobile-close { display: none; }
+
+/* Menu */
+.menu { list-style: none; padding: 0; margin: 0; }
+
+.link { text-decoration: none; color: white; }
+
+.menu li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 10px;
+  transition: 0.3s;
+  cursor: pointer;
+}
+.menu li:hover { background: rgba(255,255,255,0.1); }
+
+[dir="ltr"] .menu li:hover { transform: translateX(5px); }
+[dir="rtl"] .menu li:hover { transform: translateX(-5px); }
+
+.link.active li { background: rgba(255,255,255,0.2); }
+
+.menu li svg  { font-size: 18px; flex-shrink: 0; }
+.menu li span { font-size: 14px; white-space: nowrap; }
+
+/* ===== Mobile (≤768px) ===== */
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: -260px;
+    height: 100vh;
+    width: 240px !important;
+    border-radius: 0 10px 10px 0;
+    transition: left 0.3s ease;
+  }
+  [dir="rtl"] .sidebar {
+    left: auto;
+    right: -260px;
+    border-radius: 10px 0 0 10px;
+    transition: right 0.3s ease;
+  }
+  .sidebar.mobile-open       { left: 0; }
+  [dir="rtl"] .sidebar.mobile-open { left: auto; right: 0; }
+  .mobile-close { display: block; }
+}

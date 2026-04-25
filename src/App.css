@@ -1,0 +1,109 @@
+/* ===== App Layout ===== */
+.app-layout {
+  display: flex;
+  background: #FBFDFF;
+  min-height: 100vh;
+  position: relative;
+}
+
+.main-content {
+  flex: 1;
+  min-height: 100vh;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* ===== Global Topbar ===== */
+.global-topbar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 12px 24px;
+  background: white;
+  border-bottom: 1px solid #f0f0f0;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.04);
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  gap: 12px;
+}
+
+.hamburger-btn-inline {
+  display: none;
+  background: #1f4e79;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 18px;
+  cursor: pointer;
+  margin-right: auto;
+}
+[dir="rtl"] .hamburger-btn-inline { margin-right: 0; margin-left: auto; }
+
+.topbar-right { display: flex; align-items: center; gap: 14px; }
+
+.lang-toggle-global {
+  padding: 6px 14px;
+  background: #f0f6ff;
+  color: #1f4e79;
+  border: 1px solid #c5daf7;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: 0.2s;
+  font-family: 'Cairo', sans-serif;
+  white-space: nowrap;
+}
+.lang-toggle-global:hover { background: #dceeff; }
+
+.bell-icon { font-size: 20px; cursor: pointer; }
+
+.logout-btn-global {
+  padding: 6px 14px;
+  background: #fff0f0;
+  color: #c0392b;
+  border: 1px solid #f5c6c6;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: 0.2s;
+  font-family: 'Cairo', sans-serif;
+  white-space: nowrap;
+}
+.logout-btn-global:hover { background: #ffe0e0; }
+
+/* Page content padding */
+.main-content > *:not(.global-topbar) {
+  padding: 24px 30px;
+}
+
+/* ===== Mobile Overlay ===== */
+.mobile-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  z-index: 1050;
+}
+
+/* ===== Tablet (≤1024px) ===== */
+@media (max-width: 1024px) {
+  .main-content > *:not(.global-topbar) { padding: 20px; }
+}
+
+/* ===== Mobile (≤768px) ===== */
+@media (max-width: 768px) {
+  .hamburger-btn-inline { display: block; }
+  .main-content > *:not(.global-topbar) { padding: 16px; }
+  .global-topbar { padding: 10px 16px; }
+}
+
+/* ===== Small Mobile (≤380px) ===== */
+@media (max-width: 380px) {
+  .lang-toggle-global { font-size: 12px; padding: 5px 10px; }
+  .main-content > *:not(.global-topbar) { padding: 12px; }
+}
